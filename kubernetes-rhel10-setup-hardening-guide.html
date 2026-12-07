@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><head>
+  <script src="rcw-consent.js"></script><meta charset="utf-8"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8225059092422989" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes on RHEL 10: Cluster Setup and Hardening Guide | RCW IT Training</title><meta name="rcw-title" content="Kubernetes on RHEL 10: Cluster Setup and Hardening Guide"><meta name="rcw-card" content="Kubernetes · RHEL 10 · Step-by-step setup &amp; hardening guide"><meta name="description" content="Build a production-grade Kubernetes cluster on RHEL 10 with kubeadm and CRI-O — then harden it: SELinux and firewalld left enforcing, nftables networking without iptables, kubelet and API server configuration, encryption at rest, audit logging, RBAC, Pod Security Admission, NetworkPolicies, Cilium kube-proxy replacement, supply-chain controls and CIS benchmark scanning."><meta name="robots" content="index,follow"><link rel="canonical" href="https://www.rcwittraining.in/kubernetes-rhel10-setup-hardening-guide.html"><style>:root{--n:#061633;--i:#101b3b;--b:#078be8;--c:#4bd7ff;--p:#f4f7fb;--m:#5f6c84;--l:#dce5f1}*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--i);font:16px/1.68 Inter,system-ui,sans-serif}.top{background:linear-gradient(112deg,#020a18,#06142c);border-bottom:4px solid var(--b);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px}.mark{border:1px solid var(--c);border-radius:10px;color:var(--c);font-size:11px;font-weight:900;padding:10px 7px}.brand{font-weight:800}.brand small{display:block;color:#9eb6d7;font-size:11px;letter-spacing:.6px;text-transform:uppercase}.home{margin-left:auto;color:var(--c);font-size:14px;font-weight:700;text-decoration:none}.wrap{max-width:850px;margin:auto;padding:42px 22px 70px}.hero,.card{background:#fff;border:1px solid var(--l);border-radius:20px;padding:34px;box-shadow:0 10px 28px #081f4515}.ey{color:#0769be;font-size:12px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase}h1{font-size:clamp(30px,5vw,47px);line-height:1.12;letter-spacing:-1px;margin:10px 0 16px}h2{font-size:25px;line-height:1.22;margin:40px 0 14px}.lead{font-size:19px;color:#42516b}.meta{color:var(--m);font-size:14px}.card{border-left:5px solid var(--b);margin:16px 0;padding:22px}.card p{margin:0 0 12px;color:#48566e}.card p:last-child{margin-bottom:0}.card ul,.card ol{margin:10px 0 0;padding-left:22px;color:#48566e}.card li{margin:7px 0}.card li::marker{color:#0769be;font-weight:800}.card a{color:#0769be}.card table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.card th,.card td{text-align:left;padding:8px 10px;border:1px solid var(--l);vertical-align:top}.card th{background:#eef4fb}.take{margin-top:35px;padding:26px 28px;border-radius:18px;background:var(--n);color:#fff}code{background:#eef3fa;border:1px solid #dce5f1;border-radius:6px;padding:1px 6px;font:0.9em ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:#0a234a;color:#d7e8ff;border-radius:12px;padding:16px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}@media(max-width:550px){.hero,.card{padding:24px}.top{padding:13px 16px}}</style>  <script src="privacy-settings.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kubernetes on RHEL 10: Cluster Setup and Hardening Guide", "description": "Build a production-grade Kubernetes cluster on RHEL 10 with kubeadm and CRI-O — then harden it: SELinux and firewalld left enforcing, nftables networking without iptables, kubelet and API server configuration, encryption at rest, audit logging, RBAC, Pod Security Admission, NetworkPolicies, Cilium kube-proxy replacement, supply-chain controls and CIS benchmark scanning.", "url": "https://www.rcwittraining.in/kubernetes-rhel10-setup-hardening-guide.html", "mainEntityOfPage": "https://www.rcwittraining.in/kubernetes-rhel10-setup-hardening-guide.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "en", "author": {"@type": "Person", "name": "Pradeep Raju", "url": "https://www.rcwittraining.in/about.html#pradeep-raju"}, "publisher": {"@type": "Organization", "name": "RCW IT Training", "url": "https://www.rcwittraining.in", "logo": {"@type": "ImageObject", "url": "https://www.rcwittraining.in/og-scorecard.png"}}}</script>
+</head><body><header class="top"><span class="mark">RCW</span><span class="brand">RCW IT Training<small>Free hands-on labs &amp; simulators</small></span><a class="home" href="/">← Back to home</a></header><main class="wrap"><article><div class="hero"><div class="ey">Kubernetes · RHEL 10 · Security</div><h1>Kubernetes on RHEL 10: Cluster Setup and Hardening Guide</h1><p class="lead">Stand up a working Kubernetes cluster on RHEL 10 with kubeadm and CRI-O — and finish with a hardened control plane, enforcing SELinux, a firewalld policy that survives nftables-only networking, and evidence you can show an auditor.</p><p class="meta">Published December 6, 2026 · By <a href="/about.html#pradeep-raju" rel="author">Pradeep Raju</a>, Enterprise Infrastructure Architect</p></div>
+<section><h2>What this guide builds</h2><div class="card"><p>This is a full path from two blank RHEL 10 servers to a hardened, working cluster. It is written for <strong>RHEL 10 with kubeadm</strong> (upstream Kubernetes from pkgs.k8s.io, 1.36/1.37 era) and every step assumes the RHEL defaults stay on: <strong>SELinux enforcing</strong>, <strong>firewalld active</strong>, <strong>no swap</strong>, <strong>cgroup v2</strong>. Turning those off is the fastest way to make a cluster that passes a demo and fails an audit.</p><table><tr><th>Decision</th><th>This guide</th><th>Why</th></tr><tr><td>Kubernetes version</td><td>Current stable minor (1.37 at writing); CRI-O pinned to the same minor</td><td>Kubelet may never be newer than the control plane; keep runtime and kube minor aligned</td></tr><tr><td>Container runtime</td><td><strong>CRI-O</strong> from its stable repository</td><td>Built for Kubernetes only, ships with the SELinux policy containers need, no Docker dependency</td></tr><tr><td>Pod networking</td><td><strong>Cilium</strong> in kube-proxy-replacement (eBPF) mode</td><td>RHEL 10 removed the iptables API; Cilium does not need kube-proxy or iptables at all, and it gives you NetworkPolicy + Hubble flow visibility</td></tr><tr><td>Pod IP range</td><td>10.244.0.0/16, services 10.96.0.0/12</td><td>Change them deliberately before init — restructuring the pod CIDR later is a rebuild</td></tr><tr><td>Host firewall</td><td>firewalld, explicit port rules</td><td>Keeps you aligned with RHEL hardening baselines; the port table below is the contract</td></tr></table><p>If you only need a lab cluster, you can shortcut sections — but keep SELinux and firewalld on even in the lab, because that is where application teams learn what will break in production.</p></div></section>
+
+<section><h2>RHEL 10 changes that affect Kubernetes</h2><div class="card"><p>RHEL 10 is not "RHEL 9 with a bigger number". Five changes directly shape a cluster build:</p><ul><li><strong>The iptables API is gone.</strong> RHEL 10 uses nftables; the legacy iptables tooling and its kernel interface are being removed, which is exactly why the Kubernetes community is moving kube-proxy from iptables/ipvs backends to <strong>nftables mode</strong> (GA since 1.33, recommended for 1.36+). The historical kube-proxy default (iptables mode) and ipvs (deprecated in 1.35, removal planned for 1.40) are not where you should land on RHEL 10.</li><li><strong>DNF5 is the package manager.</strong> Repository definitions and excludes still work the same way, but weak dependency handling changed — upstream guidance for RHEL 10 installs now includes <code>--setopt=install_weak_deps=False</code> so a kubelet install does not drag iptables back in.</li><li><strong>cgroup v2 only.</strong> systemd runs the cgroup hierarchy. Every runtime and kubelet must use the <strong>systemd cgroup driver</strong> — mixing in cgroupfs is the number one cause of "node Ready, pods stuck" in lab builds.</li><li><strong>crun is the default OCI runtime</strong>, not runc, and the CNI network stack is replaced by netavark for Podman. That matters for the <em>host</em> container tooling, not for CRI-O inside Kubernetes, but it means "it worked on RHEL 9 with dockershim" advice is now several generations out of date.</li><li><strong>Subscription and repositories.</strong> RHEL 10 nodes need to be registered with <code>subscription-manager</code> for BaseOS, AppStream and security errata. CRI-O and the Kubernetes packages come from their own external repositories.</li></ul><p>One more Red Hat-specific note: RHEL ships security errata continuously, and the kubeadm repository deliberately <strong>excludes</strong> the Kubernetes packages from normal <code>dnf update</code>, because Kubernetes must be upgraded through <code>kubeadm upgrade</code>, one minor version at a time. Keep that exclude intact and patch nodes on a schedule.</p></div></section>
+
+<section><h2>Prerequisites and node sizing</h2><div class="card"><table><tr><th>Item</th><th>Control plane</th><th>Worker</th></tr><tr><td>OS</td><td>RHEL 10.x, registered, fully patched</td><td>RHEL 10.x, registered, fully patched</td></tr><tr><td>CPU / RAM</td><td>2 vCPU / 4 GB minimum (production: 4 vCPU / 8–16 GB)</td><td>2 vCPU / 4 GB minimum; size by workload</td></tr><tr><td>Disk</td><td>50 GB+ (etcd latency matters — use fast local disks)</td><td>50 GB+; plan for image storage in /var/lib/containers</td></tr><tr><td>Network</td><td colspan="2">Fixed IP, unique hostname / MAC / product_uuid per node, all nodes able to reach each other on the ports below</td></tr></table><ul><li>A named, resolvable hostname per node and a hosts file or DNS entry for every node and the API endpoint.</li><li>Time synchronisation (chrony is default on RHEL 10) — certificate validation and audit trails depend on it.</li><li>A subscription (or trial) and access to pkgs.k8s.io plus the CRI-O repository.</li><li>A decision on the <strong>API server endpoint</strong>: a single control plane for a lab, or a load balancer/VIP in front of three control planes for anything real. This decides the <code>ControlPlaneEndpoint</code> value and must be set before <code>kubeadm init</code>.</li></ul></div></section>
+
+<section><h2>Step 1 — Base OS configuration (all nodes)</h2><div class="card"><p>Run this on every node. These are the RHEL-side prerequisites; the hardening posture is deliberately kept, not loosened.</p><pre># 1. Identify the node
+hostnamectl set-hostname k8s-cp1
+cat &lt;&lt;'EOF' | sudo tee -a /etc/hosts
+10.20.0.10  k8s-cp1 k8s-cp1.example.local
+10.20.0.21  k8s-w1  k8s-w1.example.local
+EOF
+
+# 2. Patch and time
+sudo dnf update -y &amp;&amp; sudo reboot
+timedatectl set-ntp true &amp;&amp; timedatectl status
+
+# 3. Swap off permanently (kubelet requirement)
+sudo swapoff -a
+sudo sed -i '/\sswap\s/s/^/#/' /etc/fstab
+
+# 4. Keep SELinux and firewalld ON — verify, do not disable
+getenforce            # expect: Enforcing
+systemctl enable --now firewalld
+systemctl is-active firewalld
+
+# 5. Kernel modules and forwarding
+cat &lt;&lt;'EOF' | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+sudo modprobe overlay &amp;&amp; sudo modprobe br_netfilter
+
+cat &lt;&lt;'EOF' | sudo tee /etc/sysctl.d/99-kubernetes.conf
+net.ipv4.ip_forward = 1
+net.bridge.bridge-nf-call-iptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+EOF
+sudo sysctl --system</pre><p><strong>Why keep the bridge-nf sysctls when there is no iptables?</strong> They cost nothing, and they keep the node compatible with CNI plugins that still program netfilter bridged-traffic rules. The forwarding sysctl is the one that actually matters. Verify the module really loaded with <code>lsmod | grep br_netfilter</code> — on some cloud images it is silently missing and NetworkPolicy enforcement then behaves oddly.</p><p>Also confirm cgroup v2 and the systemd driver path, since RHEL 10 does not support v1:</p><pre>mount | grep cgroup2        # expect a cgroup2 mount on /sys/fs/cgroup
+stat -fc %T /sys/fs/cgroup  # expect: cgroup2fs</pre></div></section>
+
+<section><h2>Step 2 — Firewall policy (all nodes)</h2><div class="card"><p>firewalld stays on. Open exactly what the cluster needs and nothing else. The table below is the contract; tighten the CIDRs to your node and pod networks.</p><table><tr><th>Port</th><th>Protocol</th><th>Purpose</th><th>Who needs it</th></tr><tr><td>6443</td><td>TCP</td><td>API server</td><td>All nodes (and your admin workstation via a jump path)</td></tr><tr><td>2379–2380</td><td>TCP</td><td>etcd client / peer</td><td>Control-plane nodes only, from control-plane nodes only</td></tr><tr><td>10250</td><td>TCP</td><td>kubelet API (logs, exec, metrics)</td><td>Control plane → all nodes</td></tr><tr><td>10257 / 10259</td><td>TCP</td><td>controller-manager / scheduler (localhost normally; open only if proxied)</td><td>Control plane</td></tr><tr><td>8472</td><td>UDP</td><td>Cilium VXLAN (if tunneling; with native routing you can drop it)</td><td>All nodes</td></tr><tr><td>30000–32767</td><td>TCP/UDP</td><td>NodePort services (only if you actually use them)</td><td>Client networks</td></tr><tr><td>4240</td><td>TCP</td><td>Cilium health checks (optional but useful)</td><td>All nodes</td></tr></table><pre># Control plane example
+sudo firewall-cmd --permanent --add-port=6443/tcp
+sudo firewall-cmd --permanent --add-port=2379-2380/tcp
+sudo firewall-cmd --permanent --add-port=10250/tcp
+sudo firewall-cmd --permanent --add-port=10257/tcp
+sudo firewall-cmd --permanent --add-port=10259/tcp
+sudo firewall-cmd --permanent --add-port=8472/udp
+sudo firewall-cmd --permanent --add-port=4240/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all</pre><p><strong>Two cautions specific to modern kube-proxy modes:</strong> first, the <em>nftables</em> kube-proxy backend does <strong>not</strong> install the old workaround that made NodePorts reachable on every local address — it scopes NodePorts to the node's primary addresses, and it explicitly expects the local firewall to permit the NodePort range if you use it. Second, with Cilium kube-proxy replacement there is no kube-proxy at all, so if a flow is blocked, look at firewalld and Cilium policy first — not at iptables counters that no longer exist.</p></div></section>
+
+<section><h2>Step 3 — Install CRI-O (all nodes)</h2><div class="card"><p>CRI-O is not in the RHEL repositories; install it from the upstream stable repository, version-matched to your Kubernetes minor. Pin the version explicitly — do not take "latest" blindly on a production node.</p><pre>CRIO_VERSION=v1.37
+cat &lt;&lt;EOF | sudo tee /etc/yum.repos.d/cri-o.repo
+[cri-o]
+name=CRI-O
+baseurl=https://download.opensuse.org/repositories/isv:/cri-o:/stable:/\$CRIO_VERSION/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://download.opensuse.org/repositories/isv:/cri-o:/stable:/\$CRIO_VERSION/rpm/repodata/repomd.xml.key
+EOF
+
+sudo dnf install -y cri-o
+sudo systemctl enable --now crio
+sudo systemctl status crio --no-pager</pre><p>Now set the <strong>systemd cgroup driver</strong> — mandatory on RHEL 10 — and confirm the pause image:</p><pre># /etc/crio/crio.conf.d/10-kubelet.conf
+sudo mkdir -p /etc/crio/crio.conf.d
+cat &lt;&lt;'EOF' | sudo tee /etc/crio/crio.conf.d/10-kubelet.conf
+[crio.runtime]
+conmon_cgroup = "pod"
+cgroup_manager = "systemd"
+EOF
+sudo systemctl restart crio</pre><p>Check the runtime is healthy before going further: <code>sudo systemctl is-active crio</code> and <code>sudo crictl --runtime-endpoint unix:///var/run/crio/crio.sock info</code>. kubeadm's preflight validates the runtime on the node that runs init or join, so a broken CRI-O always surfaces later as a confusing preflight failure.</p><p><strong>SELinux note:</strong> CRI-O is designed to run with SELinux enforcing and pulls the <code>container-selinux</code> policy it needs. Do not set permissive "to make it work" — if you hit a denial, read <code>ausearch -m avc -ts recent</code> and fix the label or the policy path, not the whole system.</p></div></section>
+
+<section><h2>Step 4 — Install kubelet, kubeadm, kubectl and crictl</h2><div class="card"><pre>KUBERNETES_VERSION=v1.37
+cat &lt;&lt;EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/\$KUBERNETES_VERSION/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://pkgs.k8s.io/core:/stable:/\$KUBERNETES_VERSION/rpm/repodata/repomd.xml.key
+exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
+EOF
+
+# RHEL 10 form: name cri-tools explicitly and skip weak deps (no iptables)
+sudo dnf install -y kubelet kubeadm kubectl cri-tools \
+  --setopt=disable_excludes=kubernetes --setopt=install_weak_deps=False
+
+sudo systemctl enable --now kubelet
+kubeadm version &amp;&amp; kubectl version --client</pre><p>Two details that bite people on RHEL 10 specifically: <strong>cri-tools is not a dependency of the kubeadm package</strong>, so if you omit it you end up without <code>crictl</code> exactly when a pod will not start and kubectl has nothing to say. And the <strong>exclude</strong> line is not optional — without it, a routine <code>dnf update</code> can move kubelet across a minor version and break skew rules silently.</p><p>Point crictl at CRI-O so debugging works on the first try:</p><pre>sudo crictl config --set runtime-endpoint=unix:///var/run/crio/crio.sock
+sudo crictl info | head</pre><p>The kubelet will restart in a crash loop at this point — that is expected, it is waiting for <code>kubeadm init</code> or <code>kubeadm join</code> to give it a configuration.</p></div></section>
+
+<section><h2>Step 5 — Harden the kubelet before you initialise</h2><div class="card"><p>Do not fix kubelet hardening after the cluster is in production. These settings go into the kubeadm config as a <code>KubeletConfiguration</code> document so every node starts hardened:</p><table><tr><th>Setting</th><th>Value</th><th>Control</th></tr><tr><td>readOnlyPort</td><td>0 (disabled)</td><td>No unauthenticated kubelet API</td></tr><tr><td>authorization.mode</td><td>Webhook</td><td>Kubelet authorises via the API server, enabling RBAC on kubelet endpoints</td></tr><tr><td>authentication.anonymous.enabled</td><td>false</td><td>Kills the classic <code>curl node:10250/pods</code> data leak</td></tr><tr><td>protectKernelDefaults</td><td>true</td><td>kubelet refuses to run with unsafe kernel sysctl values</td></tr><tr><td>rotateCertificates</td><td>true</td><td>Kubelet client certs rotate before expiry</td></tr><tr><td>serverTLSBootstrap</td><td>true</td><td>Serve API with a real certificate; you approve CSRs once per node</td></tr><tr><td>seccompDefault</td><td>true</td><td>RuntimeDefault seccomp applied to pods by default</td></tr><tr><td>eventRecordQPS</td><td>5</td><td>Stops event floods from overwhelming the API server</td></tr><tr><td>clusterDomain</td><td>cluster.local</td><td>Consistency — changing it later breaks DNS-dependent workloads</td></tr></table><pre># Snippet: goes into kubeadm-config.yaml (Step 6) as a separate YAML document
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+readOnlyPort: 0
+authentication:
+  anonymous:
+    enabled: false
+  webhook:
+    enabled: true
+authorization:
+  mode: Webhook
+protectKernelDefaults: true
+rotateCertificates: true
+serverTLSBootstrap: true
+seccompDefault: true
+eventRecordQPS: 5
+clusterDomain: cluster.local</pre><p><strong>Reality check on <code>serverTLSBootstrap</code>:</strong> after each node joins you will have a pending CSR per node. Approve them deliberately (<code>kubectl get csr</code>, then <code>kubectl certificate approve</code>) — auto-approving everything gives away one of the few points where a human reviews a node's identity.</p></div></section>
+
+<section><h2>Step 6 — Initialise the control plane (hardened)</h2><div class="card"><p>Create the kubeadm configuration file with the API endpoint, SANs and the kubelet document from Step 5. Then initialise.</p><pre>cat &lt;&lt;'EOF' | sudo tee /root/kubeadm-config.yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+localAPIEndpoint:
+  advertiseAddress: 10.20.0.10
+  bindPort: 6443
+nodeRegistration:
+  criSocket: unix:///var/run/crio/crio.sock
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+kubernetesVersion: v1.37.3
+clusterName: rcw-prod
+controlPlaneEndpoint: "k8s-api.example.local:6443"
+apiServer:
+  certSANs:
+    - k8s-api.example.local
+    - k8s-cp1
+    - 10.20.0.10
+  extraArgs:
+    - name: anonymous-auth
+      value: "false"
+    - name: profiling
+      value: "false"
+  extraVolumes:
+    - name: audit-policy
+      hostPath: /etc/kubernetes/audit/policy.yaml
+      mountPath: /etc/kubernetes/audit/policy.yaml
+      readOnly: true
+    - name: audit-logs
+      hostPath: /var/log/kubernetes/audit
+      mountPath: /var/log/kubernetes/audit
+      pathType: DirectoryOrCreate
+    - name: encryption-config
+      hostPath: /etc/kubernetes/encryption-config.yaml
+      mountPath: /etc/kubernetes/encryption-config.yaml
+      readOnly: true
+  extraArgsExtra: {}
+  controllerManager: {}
+  scheduler: {}
+  etcd:
+    local:
+      dataDir: /var/lib/etcd
+networking:
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/12
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+readOnlyPort: 0
+authentication:
+  anonymous:
+    enabled: false
+  webhook:
+    enabled: true
+authorization:
+  mode: Webhook
+protectKernelDefaults: true
+rotateCertificates: true
+serverTLSBootstrap: true
+seccompDefault: true
+eventRecordQPS: 5
+clusterDomain: cluster.local
+EOF</pre><p>Audit and encryption files must exist <em>before</em> init (the API server will not start if the mount paths are empty). Create them first with the content in Steps 8 and 9, then run:</p><pre># Create the audit/enc directories
+sudo mkdir -p /etc/kubernetes/audit /var/log/kubernetes/audit
+
+# Initialise, skipping the kube-proxy addon because Cilium replaces it
+sudo kubeadm init --config /root/kubeadm-config.yaml --skip-phases=addon/kube-proxy --upload-certs</pre><p>Complete the standard post-init steps — but store the admin kubeconfig as root-owned, and hand out named, RBAC-scoped kubeconfigs to humans rather than the cluster-admin file:</p><pre>mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+kubectl get nodes -o wide</pre></div></section>
+
+<section><h2>Step 7 — Pod network: Cilium with kube-proxy replacement</h2><div class="card"><p>Cilium replaces kube-proxy entirely, which is exactly what a RHEL 10 node wants: no iptables, no ipvs, no netfilter rule sprawl — services are load-balanced in eBPF. Install it immediately after init so CoreDNS and the API come up.</p><pre># Install Helm if needed, then:
+helm repo add cilium https://helm.cilium.io/
+helm repo update
+
+helm install cilium cilium/cilium --namespace kube-system \
+  --set kubeProxyReplacement=true \
+  --set k8sServiceHost=k8s-api.example.local \
+  --set k8sServicePort=6443 \
+  --set routingMode=tunnel \
+  --set ipam.mode=cluster-pool \
+  --set ipam.operator.clusterPoolIPv4PodCIDRList=10.244.0.0/16 \
+  --set bpf.masquerade=true \
+  --set hubble.enabled=true \
+  --set hubble.relay.enabled=true \
+  --set hubble.ui.enabled=false \
+  --set operator.replicas=1</pre><p>Verify before joining workers:</p><pre>kubectl -n kube-system get pods -l k8s-app=cilium -o wide
+kubectl exec -n kube-system ds/cilium -- cilium status --brief
+kubectl get nodes -o wide      # control plane should become Ready once Cilium is up</pre><p><strong>Why not Calico/Flannel "because it worked on RHEL 9"?</strong> If you prefer them, take the <em>nftables-compatible</em> path: modern Calico releases can run in nftables mode and there is no kube-proxy iptables dependency, but kube-proxy itself must then be set to <em>nftables</em> mode explicitly in its ConfigMap — the default iptables backend has no binary to drive on RHEL 10. Cilium kube-proxy replacement removes that whole question, which is why it is the default recommendation here.</p></div></section>
+
+<section><h2>Step 8 — Join the workers</h2><div class="card"><pre># On the control plane
+kubeadm token create --print-join-command
+
+# On each worker (paste the printed command), e.g.
+sudo kubeadm join k8s-api.example.local:6443 --token abcdef.0123456789abcdef \
+  --discovery-token-ca-cert-hash sha256:&lt;hash&gt;
+
+# Then, from the control plane, approve the server TLS CSRs from Step 5
+kubectl get csr
+kubectl certificate approve &lt;csr-name&gt;</pre><p>Validate the result before installing anything: nodes <code>Ready</code>, CoreDNS and Cilium pods running, and a test pod able to reach a service by name and by ClusterIP. A smoke test now saves hours of ambiguity later:</p><pre>kubectl run smoke --rm -it --image=registry.access.redhat.com/ubi10/ubi-minimal \
+  --restart=Never -- sh -c "nslookup kubernetes.default &amp;&amp; echo DNS-OK"
+kubectl get --raw '/healthz?verbose' | tail -5</pre></div></section>
+
+<section><h2>Step 9 — Control-plane hardening: API server, audit, encryption at rest</h2><div class="card"><strong>API server</strong><ul><li><code>anonymous-auth=false</code> and <code>profiling=false</code> (already in the Step 6 config). Only the secure port exists in modern Kubernetes — there is no insecure port to disable.</li><li>Authorization is RBAC by default; admission includes <code>NodeRestriction</code>, so a compromised node cannot rewrite other nodes' objects. Keep it.</li><li>TLS: kubeadm generates a CA and serves TLS 1.2+ by default; keep <code>--tls-cipher-suites</code> policies at modern defaults rather than accommodating ancient clients.</li></ul><strong>Audit logging</strong><p>Policy file at <code>/etc/kubernetes/audit/policy.yaml</code> — this is the minimum that is actually useful for incident response:</p><pre>apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages:
+  - RequestReceived
+rules:
+  - level: RequestResponse
+    resources:
+      - group: ""
+        resources: ["secrets", "configmaps"]
+      - group: "rbac.authorization.k8s.io"
+        resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["pods", "pods/exec", "pods/portforward", "serviceaccounts"]
+  - level: Metadata
+    omitStages: ["RequestReceived"]
+</pre><p>Add the log arguments to the API server using kubeadm's config or a patch:</p><pre>apiServer:
+  extraArgs:
+    - name: audit-policy-file
+      value: /etc/kubernetes/audit/policy.yaml
+    - name: audit-log-path
+      value: /var/log/kubernetes/audit/audit.log
+    - name: audit-log-maxage
+      value: "30"
+    - name: audit-log-maxbackup
+      value: "10"
+    - name: audit-log-maxsize
+      value: "100"</pre><p>Ship <code>/var/log/kubernetes/audit/audit.log</code> to your SIEM and alert on: <code>pods/exec</code>, secret reads by unexpected identities, RBAC changes, and <code>system:masters</code> usage.</p><strong>Encryption at rest for Secrets</strong><p>By default, Secrets are only base64-encoded in etcd. Encrypt them with a provider config (aescbc is the simple path; KMS v2 if you have an external key service):</p><pre># Generate a key
+head -c 32 /dev/urandom | base64
+
+# /etc/kubernetes/encryption-config.yaml
+apiVersion: apiserver.config.k8s.io/v1
+kind: EncryptionConfiguration
+resources:
+  - resources: ["secrets"]
+    providers:
+      - aescbc:
+          keys:
+            - name: key1
+              secret: &lt;base64-key-from-above&gt;
+      - identity: {}</pre><p>Then add <code>--encryption-provider-config=/etc/kubernetes/encryption-config.yaml</code> to the API server arguments (the volume is already mounted in Step 6), restart the API server, and rewrite existing Secrets so old data is encrypted:</p><pre>sudo systemctl restart kubelet   # kubeadm static pod picks up the new manifest
+kubectl get secrets --all-namespaces -o json | kubectl replace -f -</pre><p><strong>Operational rule:</strong> back up the encryption key separately from the etcd backup. An encrypted etcd snapshot without its key is unrecoverable — and a key stored next to the snapshot defeats the control.</p></div></section>
+
+<section><h2>Step 10 — RBAC and identity: limit who is cluster-admin</h2><div class="card"><ul><li><strong>Stop distributing admin.conf.</strong> Use OIDC, or at minimum one kubeconfig per person bound to a group with scoped ClusterRoles. Shared admin kubeconfigs make audit logs worthless.</li><li><strong>Namespace-scoped roles by default.</strong> Teams get RoleBindings in their namespaces; platform gets a small set of cluster-level rights. Audit <code>system:masters</code> membership quarterly.</li><li><strong>Service accounts:</strong> disable token automount where workloads do not call the API (<code>automountServiceAccountToken: false</code>), and prefer bound, time-limited tokens — the legacy non-expiring token Secret pattern is deprecated.</li><li><strong>Find the standard-issue mistakes</strong> with a quick review: </li></ul><pre># Who is cluster-admin?
+kubectl get clusterrolebindings -o json |
+  jq -r '.items[] | select(.roleRef.name=="cluster-admin") | .metadata.name + " -> " + (.subjects//[]|map(.kind+":"+.name)|join(","))'
+
+# Which default service accounts have secrets mounted? (should be rare)
+kubectl get pods -A -o json | jq -r '.items[] | select(.spec.automountServiceAccountToken!=false) | .metadata.namespace+"/"+.metadata.name' | head
+
+# What can a given user actually do?
+kubectl auth can-i --list --as=system:serviceaccount:prod:app</pre></div></section>
+
+<section><h2>Step 11 — Pod security: Pod Security Admission and workload defaults</h2><div class="card"><p>Kubernetes ships Pod Security Admission (PSA) built in. Label every application namespace and enforce <em>restricted</em> wherever the app allows it — this single label blocks privileged containers, hostPath, host networking, host namespaces, and requires seccomp/non-root:</p><pre>kubectl label namespace prod \
+  pod-security.kubernetes.io/enforce=restricted \
+  pod-security.kubernetes.io/audit=restricted \
+  pod-security.kubernetes.io/warn=restricted</pre><p>Then make the defaults explicit in your workloads rather than relying on luck: <code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>capabilities.drop: [ALL]</code>, <code>readOnlyRootFilesystem: true</code>, <code>seccompProfile: RuntimeDefault</code>, and resource requests/limits (limits are also a denial-of-service control).</p><p><strong>Namespace to keep out of "restricted":</strong> <code>kube-system</code> and the Cilium namespace run infrastructure components that genuinely need elevated privileges. Do not "fix" a violation by flipping those namespaces to privileged — fix the workload, and if a system component needs an exception, document it.</p></div></section>
+
+<section><h2>Step 12 — Network hardening: default-deny and visibility</h2><div class="card"><p>Cilium enforces standard Kubernetes NetworkPolicy. Start every namespace with a default deny, then allow what the app actually needs:</p><pre>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: prod
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]</pre><pre>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-web-to-api
+  namespace: prod
+spec:
+  podSelector:
+    matchLabels: { app: api }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: web }
+      ports:
+        - protocol: TCP
+          port: 8443</pre><ul><li><strong>Egress:</strong> default-deny egress stops a compromised pod from reaching the internet or other namespaces — it is the control that limits blast radius far better than an ingress-only policy.</li><li><strong>Visibility:</strong> Hubble (enabled in Step 7) gives you flow logs and a service dependency map. Turn on Hubble flow export to your SIEM so NetworkPolicy drops are visible, not just silent.</li><li><strong>Exposure:</strong> avoid <code>type: LoadBalancer</code> on internal services; use an ingress controller with mTLS, and never expose the API server or NodePorts to the internet without a gateway in front.</li><li><strong>TLS inside the cluster:</strong> cert-manager with an internal CA for service-to-service TLS, or a service mesh — but only if the operational cost is justified; NetworkPolicy + PSA already removes most lateral movement paths.</li></ul></div></section>
+
+<section><h2>Step 13 — Supply chain: images, signatures and admission</h2><div class="card"><ul><li><strong>Private registry</strong> with pull credentials, image scanning on push, and a retention policy. CRI-O pulls from wherever the pod spec says — an unauthenticated public registry is a supply-chain hole.</li><li><strong>No <code>:latest</code> and no implicit pulls</strong> in production manifests; pin digests (<code>image@sha256:…</code>) for anything security-relevant.</li><li><strong>Signatures:</strong> sign images with cosign and verify at admission (Sigstore policy-controller, or Kyverno's verifyImages rule). A simple Kyverno policy:</li></ul><pre>apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-image-signatures
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: check-signature
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["prod"]
+      verifyImages:
+        - imageReferences: ["registry.example.local/*"]
+          attestors:
+            - entries:
+                - keys:
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      &lt;cosign-public-key&gt;
+                      -----END PUBLIC KEY-----</pre><p>Roll this out in <code>Audit</code> before <code>Enforce</code>, exactly like the ASR rules path in the Windows hardening guide — admission controllers have a habit of blocking the one image the whole platform depends on.</p></div></section>
+
+<section><h2>Step 14 — Host hardening for nodes (RHEL side)</h2><div class="card"><ul><li><strong>SELinux:</strong> enforcing, targeted policy. Container labels are managed by CRI-O and <code>container-selinux</code>. If a workload genuinely needs a custom policy, write it (udica helps) instead of setting <code>spc_t</code> and calling it done.</li><li><strong>SSHD:</strong> no root login, key-based auth, restrict to an admin subnet, and separate the kubelet/user paths. Nodes are infrastructure — nobody logs into them interactively except to fix something.</li><li><strong>auditd:</strong> watch the files that define cluster identity and alert on change:</li></ul><pre>cat &lt;&lt;'EOF' | sudo tee /etc/audit/rules.d/k8s.rules
+-w /etc/kubernetes/ -p wa -k kubernetes_etc
+-w /var/lib/kubelet/ -p wa -k kubelet
+-w /etc/crio/ -p wa -k crio
+-w /var/lib/etcd/ -p wa -k etcd
+EOF
+sudo augenrules --load &amp;&amp; sudo systemctl restart auditd</pre><ul><li><strong>Patching:</strong> keep the kube exclude on the Kubernetes repo, but patch RHEL errata and CRI-O on a schedule. CRI-O and kernel vulnerabilities are node-level exposure and are <em>not</em> fixed by upgrading Kubernetes.</li><li><strong>Least software:</strong> no compilers, no toolchains, no package managers in containers, no interactive workloads; the node should run kubelet, CRI-O and the CNI and little else.</li><li><strong>Time and logging:</strong> chrony synchronised, journald persistent (<code>Storage=persistent</code>), and logs shipped off-node so a compromised host cannot erase its tracks.</li></ul></div></section>
+
+<section><h2>Step 15 — Verify: certificates, config drift and a CIS-style scan</h2><div class="card"><pre># Certificates: know your expiry dates before the cluster tells you
+sudo kubeadm certs check-expiration
+
+# API server flags actually in force
+sudo grep -E 'anonymous-auth|audit|encryption-provider' /etc/kubernetes/manifests/kube-apiserver.yaml
+
+# Kubelet hardened?
+kubectl get --raw "/api/v1/nodes/$(hostname)/proxy/configz" | jq '.kubeletconfig | {readOnlyPort, authentication, authorization, protectKernelDefaults, serverTLSBootstrap}'
+
+# Encryption actually working (after rewriting secrets)
+sudo crictl exec $(sudo crictl ps --name etcd -q) etcdctl get /registry/secrets/default/test --print-value-only | head -c 80</pre><p>For a scored view, run <strong>kube-bench</strong> (the CIS Kubernetes Benchmark implementation) as a one-shot job on the control plane:</p><pre>kubectl apply -f https://raw.githubusercontent.com/aquasecurity/kube-bench/main/job.yaml
+kubectl logs job.batch/kube-bench --tail=60
+kubectl delete job kube-bench</pre><p>Read the summary by section, not by total score. The sections that matter most for a fresh build are the API server, etcd, kubelet and RBAC/policies ones. Document every failure as either a fix or an exception with a reason — a scan score without an exceptions register is decoration.</p><p>And scan the hosts too: the <a href="https://www.cisecurity.org/cis-benchmarks">CIS RHEL 10 benchmark</a> covers what Kubernetes does not — package state, SSH, auditd, SELinux configuration, kernel parameters. Our <a href="windows-server-2025-cis-hardening-guide.html">Windows Server 2025 CIS hardening guide</a> covers the same discipline for the other side of a hybrid estate.</p></div></section>
+
+<section><h2>Day 2: upgrades, backup and drift</h2><div class="card"><strong>Upgrades (one minor at a time)</strong><pre>sudo dnf upgrade -y kubeadm --setopt=disable_excludes=kubernetes
+sudo kubeadm upgrade plan
+sudo kubeadm upgrade apply v1.38.0        # control plane first
+
+# per node, after draining
+kubectl drain k8s-w1 --ignore-daemonsets --delete-emptydir-data
+sudo dnf upgrade -y kubelet kubectl --setopt=disable_excludes=kubernetes
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart kubelet
+sudo kubeadm upgrade node
+kubectl uncordon k8s-w1</pre><p>Skew rules still apply: kubelet never newer than the API server, only one minor version of skew across the control plane and nodes. CRI-O must be upgraded within its supported minor range for the Kubernetes version you run.</p><strong>Backup</strong><ul><li><strong>etcd snapshots on a schedule</strong>, stored off-cluster, with a restore test you have actually run: <code>ETCDCTL_API=3 etcdctl --endpoints=… snapshot save /backup/etcd-$(date +%F).db</code>.</li><li><strong>The encryption key and PKI</strong> backed up separately from etcd — losing either loses the cluster.</li><li><strong>Application state in git</strong>: manifests, Helm values, policies and NetworkPolicies. A cluster you can rebuild from git in an hour is the real disaster-recovery control.</li></ul><strong>Drift</strong><ul><li>Alert on: API server flag changes, RBAC changes, new cluster-admin bindings, secrets accessed by unexpected identities, and PSA labels being downgraded.</li><li>Re-run kube-bench and your CIS host scan monthly, and after every upgrade.</li></ul></div></section>
+
+<section><h2>Troubleshooting the RHEL 10 specific failures</h2><div class="card"><strong>kubelet in a restart loop right after install</strong><p>Expected until <code>kubeadm init</code>/<code>join</code>. After join, check <code>journalctl -u kubelet -n 100</code> — the usual causes are the CRI socket path, CRI-O not running, or cgroup driver mismatch (must be systemd).</p><strong>kubeadm preflight fails on iptables or the runtime</strong><p>RHEL 10 has no iptables binaries; make sure you used the RHEL 10 install form (cri-tools named explicitly, <code>--setopt=install_weak_deps=False</code>) and that CRI-O is active and version-matched before running init or join.</p><strong>Nodes stay NotReady after join</strong><p>Almost always CNI: Cilium pods not scheduled or unable to reach the API server because <code>k8sServiceHost</code>/<code>k8sServicePort</code> point at the wrong endpoint (use the ControlPlaneEndpoint, not a node IP that might change).</p><strong>Services work on the node but not across nodes</strong><p>On RHEL 10 look at firewalld and the CNI first: missing the VXLAN port, or a Cilium/kube-proxy mode mismatch (kube-proxy accidentally deployed alongside Cilium replacement). <code>kubectl -n kube-system get ds</code> should show no kube-proxy.</p><strong>SELinux denials on /var/lib/kubelet or container storage</strong><p><code>ausearch -m avc -ts recent</code>, then fix the label (<code>restorecon -Rv /var/lib/kubelet</code>) or the workload's securityContext (e.g. missing <code>fsGroup</code>/<code>seLinuxOptions</code>). Setting the host to permissive hides the problem in the lab and fails the audit in production.</p><strong>Clock or certificate errors after a rebuild</strong><p>Node re-created with a new hostname or IP but old certificates in <code>/etc/kubernetes/pki</code> — reset the node (<code>kubeadm reset</code>, clean <code>/etc/cni/net.d</code> and <code>/var/lib/kubelet</code>) before rejoining.</p></div></section>
+
+<section><h2>Hardening checklist (copy into your runbook)</h2><div class="card"><table><tr><th>Control</th><th>Where</th><th>Verify with</th></tr><tr><td>SELinux enforcing on every node</td><td>RHEL host</td><td><code>getenforce</code>; denial triage in auditd</td></tr><tr><td>firewalld with explicit port policy</td><td>RHEL host</td><td><code>firewall-cmd --list-all</code></td></tr><tr><td>kubelet: no anonymous auth, read-only port 0, webhook authz</td><td>KubeletConfiguration</td><td><code>kubectl get --raw .../configz</code></td></tr><tr><td>API server: anonymous-auth off, audit logging on</td><td>kube-apiserver manifest</td><td><code>grep</code> the static pod manifest</td></tr><tr><td>Secrets encrypted at rest</td><td>EncryptionConfiguration</td><td>etcdctl read shows <code>k8s:enc:</code></td></tr><tr><td>RBAC: no shared cluster-admin</td><td>ClusterRoleBindings</td><td><code>kubectl get clusterrolebindings</code> review</td></tr><tr><td>PSA enforced on app namespaces</td><td>Namespace labels</td><td><code>kubectl get ns --show-labels</code></td></tr><tr><td>Default-deny NetworkPolicies</td><td>Each namespace</td><td><code>kubectl get netpol -A</code>; Hubble flows</td></tr><tr><td>Signed images only in production</td><td>Admission policy</td><td>Kyverno policy reports</td></tr><tr><td>Certificates rotating and tracked</td><td>kubeadm / kubelet</td><td><code>kubeadm certs check-expiration</code>; CSR approval log</td></tr><tr><td>CIS scan clean or justified</td><td>kube-bench + host benchmark</td><td>Monthly report + exceptions register</td></tr></table></div></section>
+
+<section><h2>Frequently asked questions</h2><div class="card"><strong>Should I keep SELinux and firewalld enabled?</strong><p>Yes, and on RHEL 10 there is no good reason not to. CRI-O and Kubernetes components ship the SELinux policy they need, and the port list in Step 2 is stable. Disabling either is a finding in every RHEL and Kubernetes CIS benchmark, and it removes the controls that limit a container escape.</p><strong>iptables mode or nftables mode for kube-proxy?</strong><p>On RHEL 10, plan for <strong>nftables</strong> — the iptables API and binaries are being removed, and the ipvs backend is deprecated (removal planned for Kubernetes 1.40). The cleanest option is removing kube-proxy from the question entirely with Cilium kube-proxy replacement, as in Step 7.</p><strong>Do I need Docker?</strong><p>No. Docker Engine does not implement CRI; CRI-O (or containerd) is the runtime, and on RHEL, Podman is the host-side container tool for building and debugging.</p><strong>What is the minimum viable hardening if I am time-constrained?</strong><p>Anonymous kubelet/API auth off, readOnlyPort 0, audit logging, encryption at rest, PSA restricted on app namespaces, default-deny NetworkPolicies, cluster-admin limited to named humans, and monthly kube-bench plus host scans. Those seven close the highest-value gaps.</p><strong>Does a passing CIS scan mean the cluster is secure?</strong><p>No — it means the configuration matches the benchmark at that moment. Runtime detection, image provenance, patch currency and RBAC hygiene are separate controls. Treat the scan as one input to a posture, not a verdict.</p></div></section>
+
+<section><h2>Keep practising</h2><div class="card"><ul><li><a href="/rhel10-terminal/">RHEL 10 terminal lab — practise the host commands before you build the cluster</a></li><li><a href="/rhcsa-practice/">RHCSA practice tasks — systemd, SELinux, storage and firewalld, the skills a Kubernetes node depends on</a></li><li><a href="/cert-exams/">Free exam simulators — test your Linux and cloud skills with scored practice</a></li></ul></div></section>
+
+<section><h2>Learn more</h2><div class="card"><ul><li><a href="https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/">Installing kubeadm (includes the RHEL/CentOS 10 and nftables notes) — Kubernetes docs</a></li><li><a href="https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/">Creating a cluster with kubeadm — Kubernetes docs</a></li><li><a href="https://kubernetes.io/docs/reference/networking/virtual-ips/">kube-proxy modes: iptables, nftables, ipvs — Kubernetes docs</a></li><li><a href="https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/">Encrypting confidential data at rest — Kubernetes docs</a></li><li><a href="https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/">Auditing — Kubernetes docs</a></li><li><a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/">Pod Security Standards — Kubernetes docs</a></li><li><a href="https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/">Cilium kube-proxy replacement — Cilium docs</a></li><li><a href="https://github.com/aquasecurity/kube-bench">kube-bench — CIS Kubernetes Benchmark scanner</a></li><li><a href="https://www.cisecurity.org/cis-benchmarks">CIS Benchmarks — RHEL 10 and Kubernetes benchmarks</a></li></ul></div></section>
+
+<div class="take"><strong>Key takeaway:</strong> A hardened RHEL 10 Kubernetes cluster is a chain of decisions made in the right order — CRI-O with the systemd cgroup driver, kubelet locked down before init, an API server with anonymous auth off and audit and encryption on, Cilium in place of kube-proxy so nftables-only networking just works, PSA and default-deny policies in every namespace, and a monthly scan that proves the configuration has not drifted.</div></article></main><footer style="margin-top:48px;padding:22px 18px 26px;text-align:center;background:#030d20;border-top:1px solid #163b66;color:#dce9f6;font:14px/1.6 Inter,system-ui,sans-serif"><nav style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap"><a href="/disclaimer.html" style="color:#4bd7ff;text-decoration:none;font-size:13px;font-weight:600">Disclaimer</a><a href="/terms-of-use.html" style="color:#4bd7ff;text-decoration:none;font-size:13px;font-weight:600">Terms</a><a href="/privacy.html" style="color:#4bd7ff;text-decoration:none;font-size:13px;font-weight:600">Privacy</a><a href="/privacy.html#privacy-choices" data-privacy-settings style="color:#4bd7ff;text-decoration:none;font-size:13px;font-weight:600">Privacy and cookie settings</a><a href="/about.html" style="color:#4bd7ff;text-decoration:none;font-size:13px;font-weight:600">About</a><a href="/mailto:info@rcwittraining.in" style="color:#4bd7ff;text-decoration:none;font-size:13px;font-weight:600">Contact</a></nav><p style="margin:12px auto 0;max-width:800px;font-size:12px;line-height:1.6;color:#8fa3b8">RCW IT Training is an independent educational platform. All product names, logos, and brands are the property of their respective owners and are used for identification and educational purposes only. This site shows advertising provided by Google AdSense; see the privacy policy for details and to change your consent choices.</p></footer></body></html>
