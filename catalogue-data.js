@@ -1,5 +1,18 @@
 window.RCW_CATALOGUE = Object.freeze([
   {
+    "title": "RCW ClearDesk Cloud — Enterprise DaaS Control Plane Simulator & User Guide",
+    "category": "Cloud Workspaces • DaaS Control Plane • 7 Guided Objectives • Console Simulator • User Guide",
+    "badge": "DAAS-SIM",
+    "accent": "#3d4fe0",
+    "id": "rcw-cleardesk-cloud",
+    "targetUrl": "https://www.rcwittraining.in/rcw-cleardesk-cloud/",
+    "contentType": "Simulator",
+    "technology": "Virtualisation",
+    "subcategory": "Cloud Workspace Administration",
+    "group": "Technology Labs"
+  },
+
+  {
     "title": "Build the HR Portal on Azure \u2014 Guided Azure Portal Simulator (10 GUI Stages)",
     "category": "Azure Portal GUI \u2022 App Service \u2022 Entra ID \u2022 Blob Storage \u2022 SQL \u2022 Key Vault \u2022 Validated Lab",
     "badge": "AZURE-BUILD",
