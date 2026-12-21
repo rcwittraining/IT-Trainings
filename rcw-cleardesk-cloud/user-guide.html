@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — ClearDesk Cloud DaaS Console Simulator | RCW IT Training</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #52607a;
+      --border: #dde3ee;
+      --accent: #3d4fe0;
+      --accent-soft: #eef0ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+    .topbar {
+      background: #172033;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar a, .topbar button {
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+    }
+    .topbar a.primary { background: #3d4fe0; border-color: #3d4fe0; }
+    .container {
+      max-width: 920px;
+      margin: 28px auto 60px;
+      padding: 0 18px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { margin: 18px 0 6px; font-size: 15.5px; color: #1f2b44; }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+    .meta { font-size: 12.5px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .mono { font-family: var(--mono); font-size: 12.5px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    .callout {
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      margin: 14px 0;
+      border: 1px solid;
+    }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .callout.ok { background: var(--ok-bg); border-color: #bbf7d0; color: #14532d; }
+    .step-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
+    @media print {
+      .topbar { display: none; }
+      body { background: #fff; }
+      .container { margin: 0; max-width: 100%; }
+      .section, .hero { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>ClearDesk Cloud Simulator</strong> · Beginner User Guide · RCW IT Training</div>
+    <div style="display:flex;gap:8px;">
+      <a class="primary" href="index.html">← Back to Simulator Console</a>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">Beginner Lab Guide · 100 Points · 7 Objectives</span>
+      <h1>ClearDesk Cloud Console — User Guide</h1>
+      <p style="margin:0 0 10px;color:var(--muted);">
+        A step-by-step introduction to cloud-hosted Desktop-as-a-Service (DaaS) control planes using the interactive <strong>ClearDesk Cloud</strong> simulator built for <strong>RCW IT Training</strong>.
+      </p>
+      <div class="meta">
+        Synthetic Tenant: <span class="mono">rcw-lab.example</span> (<span class="mono">rcwlab7842</span>) · Duration: ~20–30 minutes · 100% Offline Static Lab
+      </div>
+      <div class="callout warn" style="margin-bottom:0;">
+        <strong>Trademark &amp; Independence Notice:</strong> ClearDesk Cloud is an independent, unofficial educational simulation lab created for RCW IT Training. It uses original branding, icons, synthetic identities, and RFC 5737 documentation IPs (<span class="mono">192.0.2.x</span>, <span class="mono">198.51.100.x</span>). Commercial virtualization and DaaS product names are trademarks of their respective owners; this lab is not affiliated with, sponsored by, or endorsed by any vendor.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>1. What This Lab Teaches</h2>
+      <p>Enterprise virtual desktop platforms separate management from workloads so IT teams no longer have to install, patch, and maintain SQL databases, session brokers, and licensing servers on-premises:</p>
+      <ul>
+        <li><strong>Cloud Control Plane (Vendor-Managed):</strong> Admin portal, session brokering, license metering, audit logs, and gateway orchestration.</li>
+        <li><strong>Resource Location (Customer-Managed):</strong> Your Active Directory, Site Bridge Agents, master VM images, session hosts, and user profile storage.</li>
+        <li><strong>Outbound-Only Security Model:</strong> Site Bridge Agents connect <em>outbound</em> over TLS 443 to the control plane — no inbound firewall ports required.</li>
+      </ul>
+      <div class="callout ok">
+        <strong>Pre-Seeded Environment:</strong> Your simulator starts with one healthy site (<span class="mono">RL-Bengaluru-DR</span>), two HA Site Bridge Agents, one workload catalog (<span class="mono">WC-Finance-Pool</span>), one access group (<span class="mono">AG-Finance-Apps</span>), and two live sessions so you can explore right away.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. Console Map (Quick Reference)</h2>
+      <table>
+        <thead><tr><th>Menu Section</th><th>Screen</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Control Plane</td><td><strong>My Services</strong></td><td>Home tile dashboard showing all active services, tenant KPIs, and recent events.</td></tr>
+          <tr><td>Control Plane</td><td><strong>Architecture Map</strong></td><td>Interactive diagram mapping end users, control plane, bridge agents, and workloads.</td></tr>
+          <tr><td>Infrastructure</td><td><strong>Resource Locations</strong></td><td>Create datacenter/cloud sites and deploy outbound Site Bridge Agents in HA pairs.</td></tr>
+          <tr><td>Infrastructure</td><td><strong>Identity &amp; Auth</strong></td><td>View AD domain health (<span class="mono">rcw-lab.example</span>) and enable MFA for user portal sign-in.</td></tr>
+          <tr><td>Infrastructure</td><td><strong>Edge Access Gateway</strong></td><td>Configure managed outbound remote-access tunneling (TLS 1.3).</td></tr>
+          <tr><td>Infrastructure</td><td><strong>Portal Configuration</strong></td><td>Customize User App Portal title, welcome banner, and header accent color.</td></tr>
+          <tr><td>Hosted Apps &amp; Desktops</td><td><strong>Workload Catalogs</strong></td><td>Provision pools of identical session-host VMs from a master image snapshot.</td></tr>
+          <tr><td>Hosted Apps &amp; Desktops</td><td><strong>Access Groups</strong></td><td>Map a catalog to AD groups, publish desktops/apps, and toggle Maintenance Mode.</td></tr>
+          <tr><td>Hosted Apps &amp; Desktops</td><td><strong>Session Monitor</strong></td><td>Inspect active sessions, log-on duration breakdown, and send helpdesk actions.</td></tr>
+          <tr><td>Hosted Apps &amp; Desktops</td><td><strong>User App Portal</strong></td><td>Simulate an end-user login and launch published desktops/apps in an HTML5 preview.</td></tr>
+          <tr><td>Governance</td><td><strong>Administrators / Licensing / Audit Log</strong></td><td>Manage RBAC roles, inspect license seat usage, and export audit events to CSV.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>3. Step-by-Step Walkthrough (All 7 Labs — 100 pts)</h2>
+
+      <h3><span class="step-badge">Lab 1 · 10 pts</span> Inspect Tenant Licensing</h3>
+      <ol>
+        <li>Open <strong>My Services</strong> to orient yourself with the KPI cards and active service tiles.</li>
+        <li>Click <strong>Licensing</strong> under <em>Governance</em> in the left navigation bar.</li>
+        <li>Review the assigned seat donut chart (28 of 100 seats) and trial expiry date. Lab 1 auto-completes!</li>
+      </ol>
+
+      <h3><span class="step-badge">Lab 2 · 15 pts</span> Create a Resource Location</h3>
+      <ol>
+        <li>Go to <strong>Infrastructure → Resource Locations</strong>.</li>
+        <li>Click <strong>+ Add Resource Location</strong>.</li>
+        <li>Name it <span class="mono">RL-Chennai-Prod</span>, pick <em>India South (Azure VNet)</em>, and click <strong>Create Location</strong>.</li>
+      </ol>
+
+      <h3><span class="step-badge">Lab 3 · 15 pts</span> Install a Site Bridge Agent</h3>
+      <ol>
+        <li>Notice <span class="mono">RL-Chennai-Prod</span> shows status <em>Needs Bridge Agent</em>.</li>
+        <li>Click <strong>+ Add Bridge Agent</strong> on that card to register your first connector agent over outbound TLS 443.</li>
+        <li><strong>Best Practice Tip:</strong> Click <strong>+ Add Bridge Agent</strong> a second time so the location upgrades to <em>Healthy (HA Pair)</em>!</li>
+      </ol>
+
+      <h3><span class="step-badge">Lab 4 · 15 pts</span> Connect Identity &amp; Enable MFA</h3>
+      <ol>
+        <li>Open <strong>Infrastructure → Identity &amp; Auth</strong>.</li>
+        <li>Verify <span class="mono">rcw-lab.example</span> lists both locations.</li>
+        <li>Change <em>Primary Authentication Policy</em> from <em>AD Only</em> to <strong>AD + MFA Token</strong>, then click <strong>Save Auth Policy</strong>.</li>
+      </ol>
+
+      <h3><span class="step-badge">Lab 5 · 15 pts</span> Provision a Workload Catalog</h3>
+      <ol>
+        <li>Go to <strong>Hosted Apps &amp; Desktops → Workload Catalogs</strong>.</li>
+        <li>Click <strong>+ Create Workload Catalog</strong>.</li>
+        <li>Enter <span class="mono">WC-Sales-Win11</span>, select <span class="mono">RL-Chennai-Prod</span>, choose <em>Windows 11 Enterprise (Multi-Session)</em>, set <strong>3</strong> VMs, and click <strong>Provision Catalog</strong>.</li>
+      </ol>
+
+      <h3><span class="step-badge">Lab 6 · 15 pts</span> Create an Access Group &amp; Publish App</h3>
+      <ol>
+        <li>Go to <strong>Hosted Apps &amp; Desktops → Access Groups</strong>.</li>
+        <li>Click <strong>+ Create Access Group</strong>.</li>
+        <li>Name it <span class="mono">AG-Sales-Desktops</span>, pick backing catalog <span class="mono">WC-Sales-Win11</span>, check <span class="mono">SG-Sales-Users</span>, leave <em>Publish Full Desktop</em> ticked, check <strong>Pipeline CRM</strong> (or any app), and click <strong>Create Access Group</strong>.</li>
+      </ol>
+
+      <h3><span class="step-badge">Lab 7 · 15 pts</span> Launch Session &amp; Verify Monitor</h3>
+      <ol>
+        <li>Open <strong>User App Portal</strong>. Keep user switched to <em>Arun Kumar (SG-Sales-Users)</em>.</li>
+        <li>Click <strong>Launch</strong> on <em>Sales Win11 Cloud Desktop</em> or <em>Pipeline CRM</em> to open the simulated HTML5 viewer.</li>
+        <li>Click <strong>Inspect in Session Monitor →</strong> (or open <strong>Session Monitor</strong> from the sidebar). Confirm Arun's live session appears with RTT and log-on timing.</li>
+        <li>Open <strong>System Audit Log</strong> to verify every change you made is recorded, then visit <strong>Lab Scorecard</strong> to print or export your JSON completion report!</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>4. Beginner Troubleshooting Checklist</h2>
+      <table>
+        <thead><tr><th>Symptom</th><th>Most Likely Cause</th><th>What to Check in Console</th></tr></thead>
+        <tbody>
+          <tr><td>"User sees zero apps in Portal"</td><td>User's AD group is not assigned to any Access Group.</td><td>Check <strong>Access Groups</strong> → confirm group membership matches the user dropdown.</td></tr>
+          <tr><td>"Desktop tile shows Maintenance"</td><td>Maintenance Mode toggle is enabled on the Access Group.</td><td>Open <strong>Access Groups</strong> and toggle <em>Maintenance</em> off.</td></tr>
+          <tr><td>"VMs show 0/3 Ready in Catalog"</td><td>No Site Bridge Agent installed in that Resource Location, or catalog is powered off.</td><td>Open <strong>Resource Locations</strong> and deploy a Bridge Agent; check Catalog power state.</td></tr>
+          <tr><td>"Users report slow log-ons (&gt;45s)"</td><td>Usually oversized user profiles, slow SMB share, or heavy GPO scripts.</td><td>Open <strong>Session Monitor</strong> → check the Log-on Phase Breakdown chart.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>5. Vendor-Neutral Terminology Reference</h2>
+      <p style="font-size:13.5px;color:var(--muted);">
+        This simulator intentionally uses neutral architectural terminology so you learn transferable cloud-workspace concepts without relying on trademarked UI labels:
+      </p>
+      <ul>
+        <li><strong>Control Plane:</strong> SaaS-hosted brokering, studio, monitoring, and licensing layer.</li>
+        <li><strong>Resource Location:</strong> Customer site boundary (datacenter, branch office, or cloud VNet).</li>
+        <li><strong>Site Bridge Agent:</strong> Lightweight outbound TLS 443 proxy connecting AD and workloads to the cloud.</li>
+        <li><strong>Workload Catalog:</strong> Automated VM pool built from one master image snapshot (image cloning or network streaming).</li>
+        <li><strong>Access Group:</strong> Policy layer mapping compute pools to AD user groups and published resources.</li>
+        <li><strong>Edge Access Gateway:</strong> Cloud-managed TLS proxy replacing inbound VPN/firewall exposure.</li>
+      </ul>
+    </section>
+
+    <p class="footer">
+      ClearDesk Cloud DaaS Console Simulator · Prepared for <strong>RCW IT Training</strong> (www.rcwittraining.in) · Local-only browser state, zero data collected.
+    </p>
+  </main>
+</body>
+</html>
