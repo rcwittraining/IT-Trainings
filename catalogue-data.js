@@ -1,5 +1,18 @@
 window.RCW_CATALOGUE = Object.freeze([
   {
+    "title": "Kubernetes Cluster Health Monitor (Python) — Dashboard Showcase & Protected Script",
+    "category": "Kubernetes • Python 3 • SRE Health Audit • HTML Dashboard • Password-Protected Download",
+    "badge": "K8S-MON",
+    "accent": "#4f6bff",
+    "id": "k8s-health-monitor",
+    "targetUrl": "https://www.rcwittraining.in/k8s-health-monitor/",
+    "contentType": "Tool",
+    "technology": "Kubernetes",
+    "subcategory": "Monitoring & Troubleshooting",
+    "group": "Tools"
+  },
+
+  {
     "title": "RCW ClearDesk Cloud — Enterprise DaaS Control Plane Simulator & User Guide",
     "category": "Cloud Workspaces • DaaS Control Plane • 7 Guided Objectives • Console Simulator • User Guide",
     "badge": "DAAS-SIM",
