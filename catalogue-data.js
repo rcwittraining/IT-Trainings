@@ -1,5 +1,31 @@
 window.RCW_CATALOGUE = Object.freeze([
   {
+    "title": "Windows Server Vulnerabilities — December 2026 (Critical & High)",
+    "category": "Windows Server • Patch Tuesday Dec 2026 • NemesIIS • IIS OOB • IIS2Bleed • Exchange Zero-Day • 38 CVEs",
+    "badge": "CVE-DEC26",
+    "accent": "#ef4444",
+    "id": "vulnerability-win-server-dec-2026",
+    "targetUrl": "https://www.rcwittraining.in/vulnerability/",
+    "contentType": "Guide",
+    "technology": "Windows Server",
+    "subcategory": "Patch Tuesday & Zero-Days",
+    "group": "Vulnerability"
+  },
+
+  {
+    "title": "Mastering Level 2 Server Support (Windows & Linux) — Free 100-Page eBook",
+    "category": "Windows Server 2025 • RHEL 10 • Ubuntu 24.04 • Screenshots • Ticket Labs • Cheat Sheets • Free PDF",
+    "badge": "EBOOK-100",
+    "accent": "#10b981",
+    "id": "l2-support-ebook",
+    "targetUrl": "https://www.rcwittraining.in/l2-support-ebook/",
+    "contentType": "Guide",
+    "technology": "Linux",
+    "subcategory": "L2 Troubleshooting Playbooks",
+    "group": "Technology Labs"
+  },
+
+  {
     "title": "Kubernetes Cluster Health Monitor (Python) — Dashboard Showcase & Protected Script",
     "category": "Kubernetes • Python 3 • SRE Health Audit • HTML Dashboard • Password-Protected Download",
     "badge": "K8S-MON",
