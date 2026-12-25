@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 100-Page eBook: Mastering Level 2 Server Support (Windows &amp; Linux) — Pradeep Raju | RCW IT Training</title>
+  <meta name="description" content="Download the free 100-page Level 2 Windows Server & Linux Server troubleshooting eBook by Pradeep Raju. Real tickets, PowerShell/Bash/GUI screenshots, RCW lab naming standards, cheat sheets, and 25 interview Q&As." />
+  <style>
+    :root {
+      --bg: #071120;
+      --bg-2: #0d1d34;
+      --card: #0f223d;
+      --card-2: #122949;
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #e6edf7;
+      --muted: #9eb0c9;
+      --win: #3b82f6;
+      --win-soft: rgba(59, 130, 246, 0.16);
+      --lnx: #14b8a6;
+      --lnx-soft: rgba(20, 184, 166, 0.16);
+      --hyb: #818cf8;
+      --gold: #f59e0b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #5eead4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: #dbeafe;
+    }
+
+    /* Top Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; color: #fff; font-size: 1rem; letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--win), var(--lnx));
+      display: grid; place-items: center; font-weight: 900; font-size: 0.78rem; color: #fff;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none !important;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #031524 !important;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.32);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border-color: var(--line);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.24), transparent 44%),
+        radial-gradient(circle at 82% 72%, rgba(20, 184, 166, 0.24), transparent 46%),
+        linear-gradient(160deg, #071120 0%, #0d2140 55%, #092c34 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 58px 0 62px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 44px; align-items: center;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cfe4ff;
+    }
+    .pill.free { background: var(--gold); color: #111827; border-color: transparent; }
+    .pill.lnx { background: var(--lnx-soft); color: #5eead4; border-color: rgba(20, 184, 166, 0.35); }
+    .hero h1 {
+      margin: 0 0 14px; font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.1;
+      letter-spacing: -0.025em; color: #fff;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #5eead4);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead {
+      margin: 0 0 24px; font-size: 1.04rem; color: #c7d6ea; max-width: 60ch;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero-meta {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      margin-top: 10px;
+    }
+    .stat {
+      background: rgba(7, 17, 32, 0.55); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 13px;
+    }
+    .stat b { display: block; font-size: 1.18rem; color: #fff; line-height: 1.2; }
+    .stat span { font-size: 0.74rem; color: var(--muted); }
+
+    /* Book Cover Frame */
+    .cover-wrap { display: flex; justify-content: center; }
+    .book-frame {
+      position: relative; width: 100%; max-width: 340px;
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(255, 255, 255, 0.04);
+      background: #0a1930;
+    }
+    .book-frame img { display: block; width: 100%; height: auto; }
+    .book-caption {
+      display: block; text-align: center;
+      background: #0a1b33; color: #5eead4;
+      border-top: 1px solid rgba(94, 234, 212, 0.25);
+      padding: 9px 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em;
+    }
+
+    /* Sections */
+    section.block { padding: 54px 0; border-bottom: 1px solid var(--line); }
+    .sect-head { margin-bottom: 24px; }
+    .sect-kicker {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #5eead4; margin-bottom: 6px;
+    }
+    .sect-head h2 { margin: 0 0 8px; font-size: 1.7rem; color: #fff; letter-spacing: -0.02em; }
+    .sect-head p { margin: 0; color: var(--muted); max-width: 68ch; }
+
+    /* Cards Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.02rem; color: #fff; }
+    .card p { margin: 0; font-size: 0.9rem; color: #b8c7dc; }
+    .part-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .tag-win { background: var(--win-soft); color: #93c5fd; }
+    .tag-lnx { background: var(--lnx-soft); color: #5eead4; }
+    .tag-hyb { background: rgba(129, 140, 248, 0.18); color: #c7d2fe; }
+    .tag-app { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+    /* Interactive TOC Filter */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 7px 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .tab-btn.active { background: #163358; color: #fff; border-color: #38bdf8; }
+    .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .toc-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    }
+    .toc-item b { display: block; font-size: 0.9rem; color: #f1f5f9; }
+    .toc-item small { color: var(--muted); font-size: 0.8rem; }
+    .toc-pg {
+      white-space: nowrap; font-size: 0.76rem; font-weight: 800; color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.14); padding: 3px 9px; border-radius: 999px;
+    }
+    .toc-item[data-part="lnx"] .toc-pg { color: #5eead4; background: rgba(20, 184, 166, 0.14); }
+    .toc-item[data-part="hyb"] .toc-pg { color: #c7d2fe; background: rgba(129, 140, 248, 0.16); }
+    .toc-item[data-part="app"] .toc-pg { color: #fcd34d; background: rgba(245, 158, 11, 0.16); }
+    .toc-item.hidden { display: none; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th {
+      text-align: left; background: #132a4a; color: #dbeafe;
+      padding: 11px 14px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    td { padding: 10px 14px; border-top: 1px solid rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* Author Box */
+    .author-card {
+      display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center;
+      background: linear-gradient(135deg, rgba(15, 76, 156, 0.28), rgba(13, 124, 116, 0.24));
+      border: 1px solid rgba(94, 234, 212, 0.25); border-radius: 16px; padding: 26px;
+    }
+    .avatar {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Footer */
+    footer { padding: 34px 0 42px; color: var(--muted); font-size: 0.86rem; }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .hero-meta { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a.hide-sm { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .author-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="https://www.rcwittraining.in/" class="brand" style="text-decoration:none;">
+      <span class="brand-mark">RCW</span>
+      <span>RCW IT Training</span>
+    </a>
+    <div class="nav-links">
+      <a href="#inside" class="hide-sm">What’s Inside</a>
+      <a href="#toc" class="hide-sm">Table of Contents</a>
+      <a href="#fleet" class="hide-sm">RCW Lab Fleet</a>
+      <a href="#author" class="hide-sm">Author</a>
+      <a href="RCW-L2-Support-Windows-Linux-Ebook.pdf" download class="btn btn-primary btn-sm">Download Free PDF</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge-row">
+        <span class="pill free">Free Edition · 100 Pages</span>
+        <span class="pill">Windows Server 2025</span>
+        <span class="pill lnx">RHEL 10 &amp; Ubuntu 24.04</span>
+      </div>
+      <h1>Mastering <span>Level 2 Server Support</span></h1>
+      <p class="lead">
+        A practical, screenshot-driven troubleshooting playbook to move from ticket taker to confident Level 2 Windows &amp; Linux Infrastructure Engineer — packed with real incidents, PowerShell/Bash/GUI mockups, RCW enterprise naming standards, cheat sheets, and 25 interview Q&amp;As.
+      </p>
+      <div class="cta-row">
+        <a href="RCW-L2-Support-Windows-Linux-Ebook.pdf" download class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Free PDF (2.7 MB · 100 Pages)
+        </a>
+        <a href="RCW-L2-Support-Windows-Linux-Ebook.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+          Read Online in Browser
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><b>100 Pages</b><span>Exact A4 Print-Ready PDF</span></div>
+        <div class="stat"><b>22 Chapters</b><span>Windows, Linux &amp; Hybrid</span></div>
+        <div class="stat"><b>6 Case Labs</b><span>Tickets W1–W3 &amp; L1–L3</span></div>
+        <div class="stat"><b>Free Forever</b><span>No Sign-up · No Paywall</span></div>
+      </div>
+    </div>
+
+    <div class="cover-wrap">
+      <a href="RCW-L2-Support-Windows-Linux-Ebook.pdf" target="_blank" rel="noopener" class="book-frame" title="Open 100-Page PDF Preview">
+        <img src="cover-preview.png" alt="Mastering Level 2 Server Support eBook Cover by Pradeep Raju — RCW IT Training" />
+        <span class="book-caption">Open Full 100-Page PDF Preview ↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="inside">
+  <div class="container">
+    <div class="sect-head">
+      <div class="sect-kicker">Structured 4-Part Playbook</div>
+      <h2>Built for Real Production On-Call &amp; L1 → L2 Promotions</h2>
+      <p>Every chapter replaces vague textbook theory with structured triage workflows, realistic screenshots, exact Event IDs, log snippets, and safe remediation guardrails.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <span class="part-tag tag-win">Part I · 36 Pages</span>
+        <h3>Windows Server L2</h3>
+        <p>First 5 minutes, Event Viewer GUI, AD lockouts (4740), replication, DNS/DHCP, IIS 503/SSL, SQL memory, NTFS/SMB ACLs, patching, RDP/VSS, plus Ticket Labs W1–W3.</p>
+      </div>
+      <div class="card">
+        <span class="part-tag tag-lnx">Part II · 36 Pages</span>
+        <h3>Linux Server L2</h3>
+        <p>SSH diagnostics, systemd &amp; <code>journalctl</code>, D-state load &amp; OOM killer, inodes, phantom deleted files, LVM, firewalld, <code>tcpdump</code>, SELinux, Nginx 502, boot recovery &amp; Labs L1–L3.</p>
+      </div>
+      <div class="card">
+        <span class="part-tag tag-hyb">Part III · 12 Pages</span>
+        <h3>Hybrid, Monitoring &amp; P1</h3>
+        <p>Cross-platform NTP/Kerberos &amp; SMB 3.1.1, TLS hygiene, Four Golden Signals, PromQL alerts, centralized logging, PowerShell/Bash/Ansible automation &amp; P1 war room playbook.</p>
+      </div>
+      <div class="card">
+        <span class="part-tag tag-app">Part IV · 10 Pages</span>
+        <h3>L2 Career Toolkit</h3>
+        <p>2-page Windows &amp; Linux command cheat sheets, side-by-side equivalents, ready-to-paste RCA template, 30-60-90 day roadmap, and 25 top L2 interview Q&amp;As.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="toc">
+  <div class="container">
+    <div class="sect-head">
+      <div class="sect-kicker">Complete 100-Page Map</div>
+      <h2>Interactive Table of Contents</h2>
+      <p>Filter chapters by platform to inspect what you will master on every page.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-filter="all">All Sections (100 Pages)</button>
+      <button class="tab-btn" data-filter="win">Part I · Windows Server (P7–42)</button>
+      <button class="tab-btn" data-filter="lnx">Part II · Linux Server (P43–78)</button>
+      <button class="tab-btn" data-filter="hyb">Part III · Hybrid &amp; Ops (P79–90)</button>
+      <button class="tab-btn" data-filter="app">Part IV · Toolkits &amp; Q&amp;A (P91–100)</button>
+    </div>
+    <div class="toc-grid" id="tocGrid">
+      <div class="toc-item" data-part="win"><div><b>Ch 1 · Ticket Workflow &amp; First 5 Minutes on Windows</b><small>Baseline commands, Event Viewer GUI, reboot forensics</small></div><span class="toc-pg">p. 8–11</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 2 · Active Directory, Accounts &amp; Kerberos</b><small>Lockout storms (4740), AD repl, trust repair, GPO</small></div><span class="toc-pg">p. 12–15</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 3 · DNS, DHCP &amp; Network Connectivity</b><small>Resolve-DnsName, firewall blocks, DHCP &amp; pktmon</small></div><span class="toc-pg">p. 16–19</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 4 · Services, IIS Web Outages &amp; App Pools</b><small>SCM 1053/1069, HTTP 503, 500.19, SSL bindings</small></div><span class="toc-pg">p. 20–23</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 5 · CPU, Memory, Handle Leaks &amp; Slow Servers</b><small>Task Manager, SQL buffer pool, disk latency, PerfMon</small></div><span class="toc-pg">p. 24–27</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 6 · Disk Full, NTFS Permissions &amp; SMB Shares</b><small>VSS/WinSxS cleanup, Share vs NTFS ACL, open locks</small></div><span class="toc-pg">p. 28–31</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 7 · Patching, Windows Update &amp; Safe Reboots</b><small>HRESULT codes, cache reset, post-patch checks, WSUS</small></div><span class="toc-pg">p. 32–35</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 8 · RDP, NLA, Print Spooler &amp; Backup Alerts</b><small>WinRM rescue, VSS writers, spooler flush, red flags</small></div><span class="toc-pg">p. 36–39</span></div>
+      <div class="toc-item" data-part="win"><div><b>Ch 9 · Windows Real Ticket Labs (W1–W3)</b><small>Lockout storm, post-patch IIS 503, Finance ACL outage</small></div><span class="toc-pg">p. 40–42</span></div>
+
+      <div class="toc-item" data-part="lnx"><div><b>Ch 10 · First 5 Minutes on Linux &amp; SSH Diagnostics</b><small>Host baseline, ssh -vvv latency, key/sshd_config</small></div><span class="toc-pg">p. 44–47</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 11 · Systemd Services, Logs &amp; journalctl</b><small>Failed units, drop-in overrides, previous-boot logs</small></div><span class="toc-pg">p. 48–51</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 12 · CPU, D-State Load, Memory &amp; OOM Killer</b><small>High load w/ idle CPU, %wa, vmstat, dmesg OOM</small></div><span class="toc-pg">p. 52–55</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 13 · Disk Full, Inodes, Phantom Files &amp; LVM</b><small>df -i exhaustion, lsof +L1, online lvextend -r</small></div><span class="toc-pg">p. 56–59</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 14 · Linux Networking, Firewalld &amp; tcpdump</b><small>ip/ss triage, firewalld zones, routing, pcap analysis</small></div><span class="toc-pg">p. 60–63</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 15 · Permissions, Sudoers, Users &amp; SELinux</b><small>visudo safety, faillock, AVC denials, restorecon</small></div><span class="toc-pg">p. 64–67</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 16 · Nginx 502/504, PostgreSQL, NFS &amp; Cron</b><small>Upstream socket errors, stale NFS, cron PATH traps</small></div><span class="toc-pg">p. 68–71</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 17 · Boot Failures, fstab, Kernels &amp; Emergency Mode</b><small>findmnt --verify, GRUB rollback, rd.break recovery</small></div><span class="toc-pg">p. 72–75</span></div>
+      <div class="toc-item" data-part="lnx"><div><b>Ch 18 · Linux Real Ticket Labs (L1–L3)</b><small>Phantom disk full, Nginx 502 SELinux, fstab boot hang</small></div><span class="toc-pg">p. 76–78</span></div>
+
+      <div class="toc-item" data-part="hyb"><div><b>Ch 19 · Hybrid Windows ↔ Linux Identity &amp; Shares</b><small>chrony/w32tm NTP, SSSD/Kerberos, SMB 3.1.1, TLS</small></div><span class="toc-pg">p. 80–82</span></div>
+      <div class="toc-item" data-part="hyb"><div><b>Ch 20 · Monitoring, Golden Signals &amp; Central Logs</b><small>PromQL, alert fatigue rules, rsyslog &amp; WEF</small></div><span class="toc-pg">p. 83–85</span></div>
+      <div class="toc-item" data-part="hyb"><div><b>Ch 21 · Automation: PowerShell, Bash &amp; Ansible</b><small>Fleet health scripts + safe idempotent playbook</small></div><span class="toc-pg">p. 86–88</span></div>
+      <div class="toc-item" data-part="hyb"><div><b>Ch 22 · Major Incident (P1) War Room &amp; Handover</b><small>5-stage flow, executive updates, blameless PIR</small></div><span class="toc-pg">p. 89–90</span></div>
+
+      <div class="toc-item" data-part="app"><div><b>Appendix A · Windows Server L2 Cheat Sheet</b><small>24 high-frequency PowerShell/CMD commands</small></div><span class="toc-pg">p. 91–92</span></div>
+      <div class="toc-item" data-part="app"><div><b>Appendix B · Linux Server L2 Cheat Sheet</b><small>24 essential RHEL/Ubuntu commands</small></div><span class="toc-pg">p. 93–94</span></div>
+      <div class="toc-item" data-part="app"><div><b>Appendix C · Windows vs. Linux Equivalents</b><small>16 side-by-side platform mappings</small></div><span class="toc-pg">p. 95–96</span></div>
+      <div class="toc-item" data-part="app"><div><b>Appendix D · Production RCA &amp; Closure Template</b><small>Ready-to-paste ServiceNow / Jira PIR format</small></div><span class="toc-pg">p. 97</span></div>
+      <div class="toc-item" data-part="app"><div><b>Appendix E · 30-60-90 Day L1 → L2 Career Plan</b><small>Hands-on weekly milestones for promotion</small></div><span class="toc-pg">p. 98</span></div>
+      <div class="toc-item" data-part="app"><div><b>Appendix F · 25 Top L2 Interview Questions</b><small>Windows, Linux &amp; Hybrid answers/hints + Back Cover</small></div><span class="toc-pg">p. 99–100</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="fleet">
+  <div class="container">
+    <div class="sect-head">
+      <div class="sect-kicker">Standardized Lab Topology</div>
+      <h2>RCW Naming Convention Used in Every Screenshot</h2>
+      <p>Every server inside the 100-page eBook follows <code>&lt;ORG&gt;-&lt;OS&gt;-&lt;ROLE&gt;&lt;NN&gt;</code> in domain <code>rcw.local</code> with RFC 5737 documentation IP addresses — safe to replicate in your own VMware, Hyper-V, VirtualBox, or Cloud lab.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Server Hostname</th><th>IP Address (RFC 5737)</th><th>OS / Platform</th><th>Primary Role in eBook Labs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>RCW-WIN-DC01 / DC02</code></td><td>192.0.2.10 / .11</td><td>Windows Server 2025</td><td>Active Directory, DNS, Kerberos &amp; PDC Emulator</td></tr>
+          <tr><td><code>RCW-WIN-APP01 / SQL01</code></td><td>192.0.2.21 / .30</td><td>Windows Server 2025</td><td>IIS Web Apps, .NET App Pools &amp; SQL Server</td></tr>
+          <tr><td><code>RCW-WIN-FS01 / RDS01</code></td><td>192.0.2.40 / .50</td><td>Windows Server 2025</td><td>File Shares, DFS, Print &amp; Remote Desktop Host</td></tr>
+          <tr><td><code>RCW-WIN-DHCP01 / BK01</code></td><td>192.0.2.15 / .60</td><td>Windows Server 2025</td><td>DHCP Failover &amp; Backup Repository</td></tr>
+          <tr><td><code>rcw-lnx-web01 / app01</code></td><td>198.51.100.11 / .21</td><td>RHEL 10 / AlmaLinux</td><td>Nginx Reverse Proxy &amp; Gunicorn/API Backend</td></tr>
+          <tr><td><code>rcw-lnx-db01 / nfs01</code></td><td>198.51.100.31 / .45</td><td>RHEL 10</td><td>PostgreSQL Primary &amp; NFSv4.2 Exports</td></tr>
+          <tr><td><code>rcw-lnx-mon01 / ans01</code></td><td>198.51.100.41 / .50</td><td>RHEL 10 / Ubuntu 24.04</td><td>Prometheus / Grafana / rsyslog &amp; Ansible Control</td></tr>
+          <tr><td><code>rcw-lnx-jmp01 / dns01</code></td><td>198.51.100.5 / .12</td><td>RHEL 10</td><td>Hardened SSH Bastion &amp; Caching DNS / NTP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="author">
+  <div class="container">
+    <div class="author-card">
+      <div class="avatar">PR</div>
+      <div>
+        <div class="sect-kicker" style="margin-bottom:4px;">About the Author</div>
+        <h2 style="margin:0 0 6px;color:#fff;font-size:1.45rem;">Pradeep Raju</h2>
+        <p style="margin:0 0 10px;color:#dbeafe;font-size:0.95rem;">
+          Senior Enterprise Infrastructure Architect with <strong>19+ years of hands-on experience</strong> across Windows Server, Active Directory, Linux (RHEL), VMware, Cloud (AWS/Azure/GCP), Kubernetes, Storage, and Backup platforms. Founder of <strong>RCW IT Training</strong> — publishing free, practical hands-on IT labs, interactive simulators, and real-world engineering playbooks.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="https://www.rcwittraining.in/" class="btn btn-ghost btn-sm">Explore All Free Labs at www.rcwittraining.in →</a>
+          <a href="RCW-L2-Support-Windows-Linux-Ebook.pdf" download class="btn btn-primary btn-sm">Download Free 100-Page PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-inner">
+    <div>© 2026 <strong>RCW IT Training</strong> · Author: <strong>Pradeep Raju</strong> · Free Educational Edition</div>
+    <div><a href="https://www.rcwittraining.in/">www.rcwittraining.in</a> · <a href="RCW-L2-Support-Windows-Linux-Ebook.pdf" download>Direct PDF Download</a></div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#tocGrid .toc-item').forEach(item => {
+        item.classList.toggle('hidden', filter !== 'all' && item.dataset.part !== filter);
+      });
+    });
+  });
+</script>
+</body>
+</html>
